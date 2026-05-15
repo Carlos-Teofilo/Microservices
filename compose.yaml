@@ -1,0 +1,44 @@
+services:
+  userdb:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: userdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - user_data:/var/lib/postgresql
+
+  userservice:
+    build: ./src/App.UserContext
+    ports:
+      - "5001:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=userdb;Database=userdb;Username=postgres;Password=pass
+    depends_on:
+      - userdb
+
+  productdb:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: productdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - product_data:/var/lib/postgresql
+
+  productservice:
+    build: ./src/App.ProductContext
+    ports:
+      - "5002:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=productdb;Database=productdb;Username=postgres;Password=pass
+    depends_on:
+      - productdb
+
+volumes:
+  user_data:
+  product_data:
