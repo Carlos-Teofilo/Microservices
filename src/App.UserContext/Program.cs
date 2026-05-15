@@ -8,6 +8,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseNpgsql(connectionString);
 });
+
+builder.Services.AddHttpClient("ProductService", client =>
+{
+    client.BaseAddress = new Uri("http://productservice:8080/");
+});
+
 builder.Services.AddControllers();
 
 var app = builder.Build();

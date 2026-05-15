@@ -24,7 +24,7 @@ public class ProductsController : ControllerBase
         await context.SaveChangesAsync();
 
         return Results.Created(
-            "/{id:guid}", new CreateProductResponse(
+            "{id:guid}", new CreateProductResponse(
                 product.Id, product.Name));
     }
 
