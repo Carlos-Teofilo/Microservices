@@ -18,6 +18,7 @@ services:
       - ConnectionStrings__DefaultConnection=Host=userdb;Database=userdb;Username=postgres;Password=pass
     depends_on:
       - userdb
+      - rabbitmq
 
   productdb:
     image: postgres:18
@@ -38,7 +39,21 @@ services:
       - ConnectionStrings__DefaultConnection=Host=productdb;Database=productdb;Username=postgres;Password=pass
     depends_on:
       - productdb
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:4.0-management
+    container_name: rabbitmq_broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
 
 volumes:
   user_data:
   product_data:
+  rabbitmq_data:
